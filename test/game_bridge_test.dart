@@ -1,6 +1,6 @@
 import 'dart:convert';
 
-import 'package:flutter/widgets.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lantern_ludo/data/profile.dart';
 import 'package:lantern_ludo/data/rules.dart';
@@ -65,6 +65,14 @@ void main() {
     expect(bridge.phase, GamePhase.menu);
   });
 
+  test('a known message with missing fields does not crash or change the screen', () {
+    for (final type in ['over', 'loading', 'intro', 'settings', 'tier']) {
+      host.say(type);
+    }
+    expect(bridge.phase, GamePhase.menu);
+    expect(bridge.profile.stats['matches'], 0);
+  });
+
   test('a damaged profile starts fresh instead of crashing', () async {
     SharedPreferences.setMockInitialValues({'lantern_ludo_profile_v1': '{"seats": 5, "save": {}}'});
     expect((await Profile.load()).seats.length, 4);
@@ -76,6 +84,50 @@ void main() {
     for (final p in players) {
       expect(tokenStyles.map((t) => t.id), contains((p as Map)['skin']));
     }
+  });
+
+  testWidgets('a finished match shows the results, then Play on, Rematch and Menu work', (tester) async {
+    await tester.pumpWidget(LudoApp(bridge: bridge));
+    await tester.pumpAndSettle();
+    Future<void> finish({bool continued = false}) async {
+      host.say('over', {'result': {'order': [placing(3, 'medium', caps: 2, home: 1), placing(0, 'human'), placing(1, 'easy')], 'canPlayOn': !continued, 'continued': continued}});
+      await tester.pumpAndSettle();
+    }
+
+    bridge.play(0);
+    await finish();
+    expect(find.text('P3 wins!'), findsOneWidget);
+    expect(find.text('1 home, 2 captured, 1 lost, 20 rolls'), findsOneWidget);
+    expect(bridge.profile.stats['matches'], 1);
+
+    await tester.tap(find.text('Play on'));
+    await tester.pump();
+    expect(host.sent.last['type'], 'playOn');
+    await finish(continued: true);
+    expect(find.text('Play on'), findsNothing);
+    expect(bridge.profile.stats['matches'], 1);
+
+    await tester.tap(find.text('Rematch'));
+    await tester.pump();
+    expect(host.sent.last['type'], 'start');
+    expect(bridge.phase, GamePhase.playing);
+    await finish();
+    await tester.tap(find.text('Menu'));
+    await tester.pumpAndSettle();
+    expect(bridge.phase, GamePhase.menu);
+    expect(find.text('Play'), findsOneWidget);
+  });
+
+  testWidgets('light and dark system modes look the same', (tester) async {
+    addTearDown(tester.platformDispatcher.clearPlatformBrightnessTestValue);
+    final seen = <ColorScheme>[];
+    for (final b in Brightness.values) {
+      tester.platformDispatcher.platformBrightnessTestValue = b;
+      await tester.pumpWidget(LudoApp(key: ValueKey(b), bridge: bridge));
+      await tester.pumpAndSettle();
+      seen.add(Theme.of(tester.element(find.text('Play'))).colorScheme);
+    }
+    expect(seen.first, seen.last);
   });
 
   testWidgets('menus open and a match starts', (tester) async {

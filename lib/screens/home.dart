@@ -12,9 +12,9 @@ class Wordmark extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Semantics(
         header: true,
-        label: 'Lantern Ludo',
+        label: 'Ludo Multiplayer 3D',
         excludeSemantics: true,
-        child: Text('Lantern\nLudo',
+        child: Text.rich(TextSpan(text: 'Ludo\n', children: [TextSpan(text: 'Multiplayer 3D', style: TextStyle(fontSize: size * .5, height: 1.15))]),
             textAlign: center ? TextAlign.center : TextAlign.start,
             textScaler: TextScaler.noScaling,
             style: head.copyWith(fontSize: size, height: .84, color: const Color(0xFFFFE7B0), shadows: const [

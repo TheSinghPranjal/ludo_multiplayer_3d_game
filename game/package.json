@@ -1,7 +1,7 @@
 {
   "name": "lantern-ludo-game",
   "version": "1.0.0",
-  "description": "Three.js game engine for Lantern Ludo",
+  "description": "Three.js game engine for Ludo Multiplayer 3D",
   "scripts": {
     "test": "node --test",
     "throws": "node tool/record_throws.mjs",

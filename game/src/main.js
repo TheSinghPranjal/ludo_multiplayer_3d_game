@@ -111,7 +111,7 @@ document.addEventListener('visibilitychange', () => sleep(document.hidden));
 
 // ---------- boot ----------
 (async () => {
-  const bar = $('#load .bar i'), fail = m => { $('#load').innerHTML = `<h1>Lantern Ludo</h1><p style="max-width:300px">${m}</p>`; bridge.send('failed', { message: m }); }; if (app) { bridge.send('hello'); await Promise.race([new Promise(r => (gotInit = r)), new Promise(r => setTimeout(r, 2500))]); }
+  const bar = $('#load .bar i'), fail = m => { $('#load').innerHTML = `<h1>Ludo Multiplayer 3D</h1><p style="max-width:300px">${m}</p>`; bridge.send('failed', { message: m }); }; if (app) { bridge.send('hello'); await Promise.race([new Promise(r => (gotInit = r)), new Promise(r => setTimeout(r, 2500))]); }
   const forced = new URLSearchParams(location.search).get('tier'), tier = forced || pickTier(); if (!tier) { fail('This device cannot show 3D here. Try updating the browser.'); return; }
   try { stage = new Stage(canvas, tier); await stage.load(p => { bar.style.width = p * 96 + '%'; bridge.send('loading', { progress: p }); }); } catch (e) { console.error(e); fail('The 3D world could not start on this device.'); return; }
   stage.sound = (n, x) => snd.play(n, x); stage.haptic = k => { if (!set.haptics) return; if (app) bridge.send('haptic', { kind: k }); else navigator.vibrate?.({ light: 8, medium: 18, heavy: 35 }[k]); }; match = new Match(stage, hooks); thumbs = thumbnails(stage); applySettings(); size(); addEventListener('resize', size);

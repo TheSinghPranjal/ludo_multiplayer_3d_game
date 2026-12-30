@@ -21,7 +21,7 @@ class LudoApp extends StatelessWidget {
   final GameBridge bridge;
   @override
   Widget build(BuildContext context) => MaterialApp(
-        title: 'Lantern Ludo',
+        title: 'Ludo Multiplayer 3D',
         debugShowCheckedModeBanner: false,
         theme: ludoTheme(),
         // Very large system text still has to fit a phone, so growth is capped rather than ignored.

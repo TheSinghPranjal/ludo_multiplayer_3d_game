@@ -5,3 +5,32 @@ game/node_modules/
 game/dist/
 .idea/
 *.iml
+
+# Secrets and signing. Never commit these.
+*.jks
+*.keystore
+*.p12
+*.pfx
+*.pem
+*.p8
+*.key
+*.mobileprovision
+key.properties
+.env
+.env.*
+!.env.example
+google-services.json
+GoogleService-Info.plist
+*service-account*.json
+*service_account*.json
+
+# Release symbols (keep a private copy, needed to read crash reports)
+symbols/
+app.*.symbols
+app.*.map.json
+
+# Machine files
+.DS_Store
+*.log
+local.properties
+/coverage/

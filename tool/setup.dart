@@ -13,14 +13,14 @@ Future<void> main(List<String> args) async {
   if (sample.existsSync() && sample.readAsStringSync().contains('Counter')) sample.deleteSync();
 
   edit('android/app/src/main/AndroidManifest.xml', (s) {
-    s = s.replaceFirst(RegExp(r'android:label="[^"]*"'), 'android:label="Lantern Ludo"');
+    s = s.replaceFirst(RegExp(r'android:label="[^"]*"'), 'android:label="Ludo 3D"');
     if (!s.contains('android.permission.VIBRATE')) {
       s = s.replaceFirst('<application', '<uses-permission android:name="android.permission.VIBRATE"/>\n    <uses-feature android:glEsVersion="0x00030000" android:required="true"/>\n    <application');
     }
     return s;
   });
   edit('ios/Runner/Info.plist', (s) {
-    s = s.replaceFirst(RegExp(r'<key>CFBundleDisplayName</key>\s*<string>[^<]*</string>'), '<key>CFBundleDisplayName</key>\n\t<string>Lantern Ludo</string>');
+    s = s.replaceFirst(RegExp(r'<key>CFBundleDisplayName</key>\s*<string>[^<]*</string>'), '<key>CFBundleDisplayName</key>\n\t<string>Ludo 3D</string>');
     if (!s.contains('UIStatusBarHidden')) s = s.replaceFirst('</dict>\n</plist>', '\t<key>UIStatusBarHidden</key>\n\t<true/>\n</dict>\n</plist>');
     return s;
   });

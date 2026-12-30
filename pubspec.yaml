@@ -1,5 +1,5 @@
 name: lantern_ludo
-description: Lantern Ludo 3D. A golden-hour 3D Ludo game that plays fully offline.
+description: Ludo Multiplayer 3D. A golden-hour 3D Ludo game that plays fully offline.
 publish_to: none
 version: 1.0.0+1
 environment:
@@ -17,7 +17,7 @@ dev_dependencies:
     sdk: flutter
   flutter_lints: '>=5.0.0 <7.0.0'
 flutter:
-  uses-material-design: false
+  uses-material-design: true
   assets:
     - assets/game/
     - assets/images/

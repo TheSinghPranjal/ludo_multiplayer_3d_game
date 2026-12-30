@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:convert';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:webview_flutter/webview_flutter.dart';
@@ -77,7 +78,7 @@ class GameBridge extends ChangeNotifier {
   }
 
   void _send(String type, [Map<String, dynamic> data = const {}]) =>
-      unawaited(host.send(jsonEncode({'v': 1, 'type': type, ...data})).catchError((Object e) => debugPrint('Bridge: $e')));
+      unawaited(host.send(jsonEncode({'v': 1, 'type': type, ...data})).catchError((Object e) => _log('Bridge: $e')));
 
   void _receive(String raw) {
     final Map<String, dynamic> m;
@@ -87,6 +88,19 @@ class GameBridge extends ChangeNotifier {
       return;
     }
     if (m['v'] != 1) return;
+    try {
+      _handle(m);
+    } catch (e) {
+      _log('Bridge message ${m['type']} was refused: $e');
+    }
+  }
+
+  // debugPrint also writes to the device log in release builds, so it is limited to debug here.
+  static void _log(String text) {
+    if (kDebugMode) debugPrint(text);
+  }
+
+  void _handle(Map<String, dynamic> m) {
     switch (m['type']) {
       case 'hello':
         phase = GamePhase.loading;
@@ -129,7 +143,7 @@ class GameBridge extends ChangeNotifier {
         problem = m['message'] as String? ?? '';
         _go(GamePhase.failed);
       case 'error':
-        debugPrint('3D game: ${m['code'] ?? m['message']}');
+        _log('3D game: ${m['code'] ?? m['message']}');
         if (m['code'] == 'bad_save') {
           profile.savedMatch = null;
           profile.commit();

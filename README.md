@@ -1,4 +1,4 @@
-# Lantern Ludo 3D
+# Ludo Multiplayer 3D
 
 A 3D Ludo game for Android and iOS. Flutter runs the app, menus, saves and stats. A Three.js world inside a WebView runs the match. Everything works offline.
 
@@ -16,7 +16,7 @@ Judge speed only with `--release`. Debug builds are much slower. Choose `--org` 
 flutter build appbundle    # Android. Set up a signing key first: docs.flutter.dev/deployment/android
 flutter build ipa          # iOS. Needs a Mac with Xcode and an Apple developer account
 ```
-Icons are in `tool/icons` and `store`. Check that the name "Lantern Ludo" is free before you publish.
+Icons are in `tool/icons` and `store`. Check that the name "Ludo Multiplayer 3D" is free before you publish.
 
 ## Where things are
 | Folder | What |

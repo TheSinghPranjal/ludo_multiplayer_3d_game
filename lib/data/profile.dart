@@ -97,7 +97,7 @@ class Profile extends ChangeNotifier {
       introDay = j['introDay'] as String? ?? '';
       savedMatch = j['save'] as String?;
     } catch (e) {
-      debugPrint('Profile could not be read, starting fresh: $e');
+      if (kDebugMode) debugPrint('Profile could not be read, starting fresh: $e');
     }
   }
 
