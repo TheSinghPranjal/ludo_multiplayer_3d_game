@@ -1,0 +1,12 @@
+import * as THREE from 'three';
+import { TOKENS, tokenGeometry } from './world/tokens.js';
+import { DICE, dieGeometry } from './world/dice.js';
+import { propMaterial } from './world/materials.js';
+import { PLAYER_COLORS } from './world/shared.js';
+/** Small pictures of every token and die, taken with the game's own renderer. */
+export function thumbnails(stage, W = 132, H = 124) {
+  const r = stage.r, out = {}, s = new THREE.Scene(), cam = new THREE.PerspectiveCamera(24, W / H, 0.1, 50), rt = new THREE.WebGLRenderTarget(W * 2, H * 2, { type: THREE.UnsignedByteType }), px = new Uint8Array(W * H * 16), c = document.createElement('canvas'); c.width = W; c.height = H; const c2 = document.createElement('canvas'); c2.width = W * 2; c2.height = H * 2; const g = c.getContext('2d'), g2 = c2.getContext('2d'); s.environment = stage.env; s.environmentIntensity = 1.1; const k = new THREE.DirectionalLight(0xffe2bd, 3.4); k.position.set(-3, 5, 4); s.add(k, new THREE.HemisphereLight(0xbfe3ee, 0xb0774a, 0.9)); const mat = propMaterial({ wear: 0.2 }); mat.userData.uTint = { value: new THREE.Vector4(1, 1, 1, 0.55) };
+  const snap = (geo, key, view, tint) => { const m = new THREE.Mesh(geo, mat); mat.userData.uTint.value.set(tint.r, tint.g, tint.b, 0.55); m.rotation.y = view[4] ?? 0.45; s.add(m); cam.position.set(0, view[0], view[1]); cam.lookAt(0, view[2], 0); cam.updateMatrixWorld(); const o = r.getRenderTarget(); r.setRenderTarget(rt); r.setClearColor(0, 0); r.clear(); r.render(s, cam); r.readRenderTargetPixels(rt, 0, 0, W * 2, H * 2, px); r.setRenderTarget(o); s.remove(m);
+    const im = g2.createImageData(W * 2, H * 2), d = im.data, L = v => { v /= 255; v = v * 1.15; v = v / (1 + v * 0.18); return 255 * Math.min(1, 1.055 * Math.pow(v, 1 / 2.4) - 0.055); }; for (let y = 0; y < H * 2; y++) for (let x = 0; x < W * 2; x++) { const a = (y * W * 2 + x) * 4, b = ((H * 2 - 1 - y) * W * 2 + x) * 4; d[a] = L(px[b]); d[a + 1] = L(px[b + 1]); d[a + 2] = L(px[b + 2]); d[a + 3] = px[b + 3]; } g2.putImageData(im, 0, 0); g.clearRect(0, 0, W, H); g.imageSmoothingQuality = 'high'; g.drawImage(c2, 0, 0, W, H); out[key] = c.toDataURL('image/png'); };
+  for (const id of Object.keys(TOKENS)) PLAYER_COLORS.forEach((col, i) => snap(tokenGeometry(id), 't' + id + i, [2.1, 3.8, 0.68], new THREE.Color(col))); for (const id of Object.keys(DICE)) { const q = dieGeometry(id); snap(q, 'd' + id, [5.6, 8.2, -0.05, 0, 0.62], new THREE.Color('#fff')); q.dispose(); } rt.dispose(); return out;
+}

@@ -1,0 +1,17 @@
+include: package:flutter_lints/flutter.yaml
+analyzer:
+  errors:
+    # Flutter 3.47+ is moving Material into its own package. The built-in copy still works,
+    # and using it keeps this project free of an extra dependency.
+    deprecated_member_use: ignore
+  exclude:
+    - build/**
+    - android/**
+    - ios/**
+    - web/**
+    - windows/**
+    - macos/**
+    - linux/**
+linter:
+  rules:
+    prefer_single_quotes: true

@@ -1,0 +1,32 @@
+name: lantern_ludo
+description: Lantern Ludo 3D. A golden-hour 3D Ludo game that plays fully offline.
+publish_to: none
+version: 1.0.0+1
+environment:
+  sdk: ^3.12.0
+  flutter: ">=3.44.0"
+dependencies:
+  flutter:
+    sdk: flutter
+  shared_preferences: ^2.3.0
+  webview_flutter: ^4.10.0
+  webview_flutter_android: ^4.0.0
+  webview_flutter_wkwebview: ^3.17.0
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: '>=5.0.0 <7.0.0'
+flutter:
+  uses-material-design: false
+  assets:
+    - assets/game/
+    - assets/images/
+  fonts:
+    - family: Baloo2
+      fonts:
+        - asset: assets/fonts/Baloo2-Bold.ttf
+          weight: 700
+    - family: Nunito
+      fonts:
+        - asset: assets/fonts/Nunito-SemiBold.ttf
+          weight: 600

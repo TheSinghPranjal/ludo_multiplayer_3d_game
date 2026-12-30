@@ -1,0 +1,23 @@
+{
+  "name": "lantern-ludo-game",
+  "version": "1.0.0",
+  "description": "Three.js game engine for Lantern Ludo",
+  "scripts": {
+    "test": "node --test",
+    "throws": "node tool/record_throws.mjs",
+    "build": "node tool/build.mjs",
+    "dev": "esbuild src/dev.js --bundle --outfile=dev.js --format=iife --servedir=."
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@dimforge/rapier3d-compat": "^0.21.0",
+    "@fontsource/baloo-2": "^6.0.1",
+    "@fontsource/nunito": "^6.0.1",
+    "esbuild": "^0.28.2",
+    "three": "^0.188.0"
+  },
+  "private": true,
+  "type": "module"
+}
